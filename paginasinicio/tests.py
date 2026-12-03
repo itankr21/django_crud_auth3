@@ -68,6 +68,13 @@ class TareaCrudTests(TestCase):
         self.assertFalse(Tarea.objects.filter(pk=self.tarea.pk).exists())
 
     def test_registro_y_inicio_de_sesion(self):
+        pagina_registro = self.client.get('/registrarse/')
+        self.assertEqual(pagina_registro.status_code, 200)
+        self.assertContains(
+            pagina_registro,
+            f'<form action="{reverse("paginaregistrar")}" method="POST"',
+        )
+
         respuesta = self.client.post(
             reverse('paginaregistrar'),
             {
@@ -88,3 +95,27 @@ class TareaCrudTests(TestCase):
             },
         )
         self.assertRedirects(respuesta, reverse('tareas'))
+
+    def test_usuario_puede_guardar_una_tarea(self):
+        self.client.login(username='usuario1', password='claveSegura123')
+        pagina_crear = self.client.get(reverse('crear_tarea'))
+        self.assertContains(pagina_crear, '<div class="row">')
+        self.assertContains(pagina_crear, '<div class="col-md-4 offset-md-4 mt-5">')
+        self.assertContains(
+            pagina_crear,
+            f'<form action="{reverse("crear_tarea")}" method="POST"',
+        )
+
+        respuesta = self.client.post(
+            reverse('crear_tarea'),
+            {
+                'titulo': 'Nueva tarea',
+                'descripcion': 'Guardar esta tarea',
+                'importante': 'on',
+            },
+        )
+
+        self.assertRedirects(respuesta, reverse('tareas'))
+        tarea = Tarea.objects.get(titulo='Nueva tarea')
+        self.assertEqual(tarea.usuario, self.usuario)
+        self.assertTrue(tarea.importante)

@@ -2,9 +2,9 @@
 
 {% block content %}
     <main class="container-">
-        <div class-"row">
-            <div class="col-md-4 offset-md-4 mt-5>
-                <form action="/crear_tarea/" method="POST" class="card card-body">
+        <div class="row">
+            <div class="col-md-4 offset-md-4 mt-5">
+                <form action="{% url 'crear_tarea' %}" method="POST" class="card card-body">
                     <h1 >Crear Tarea</h1>
                     {{error}}
                     {% csrf_token %}

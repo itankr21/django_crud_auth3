@@ -22,6 +22,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.v_paginainicio, name='paginainicial'),
     path('registro/', views.v_paginaregistro, name='paginaregistrar'),
+    path('registrarse/', views.v_paginaregistro),
     path('tareas/', views.tareas, name='tareas'),
     path('tareas_completadas/', views.tareas_completadas, name='tareas_completadas'),
     path('crear/tarea/', views.crear_tarea, name='crear_tarea'),
